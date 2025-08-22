@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CV Supriyono - Multi Page + Upload Tanda Tangan</title>
+
+  <!-- Ikon & PDF -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#121212;--text:#eee;--card:#1e1e1e;--border:#333;--gold:gold;
+    }
+    body{margin:0;font-family:"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+    .wrap{max-width:980px;margin:auto;padding:0 18px}
+    header.hero{
+      text-align:center;
+      padding:48px 20px;
+      background:linear-gradient(135deg,#000,#2b2b2b);
+      border-bottom:3px solid var(--gold);
+      position:relative
+    }
+    header.hero img.pp{
+      width:160px;height:160px;border-radius:50%;border:4px solid var(--gold);object-fit:cover
+    }
+    header.hero h1{margin:14px 0 0;font-size:2.4rem;letter-spacing:1px}
+    header.hero h2{margin:6px 0 0;color:#cfcfcf;font-weight:500}
+    .badge{display:inline-block;margin-top:8px;padding:6px 10px;border:1px solid var(--gold);border-radius:999px;font-size:.9rem}
+    section.block{padding:28px 0;border-bottom:1px solid var(--border)}
+    section.block h3{
+      margin:0 0 14px;color:var(--gold);font-size:1.15rem;letter-spacing:.3px;
+      border-bottom:2px solid var(--gold);padding-bottom:6px
+    }
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+    .skillbar{height:8px;background:#333;border-radius:6px;overflow:hidden}
+    .skillbar div{height:100%;background:var(--gold)}
+    .socials a{margin-right:12px;font-size:1.6rem;color:var(--gold);text-decoration:none}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+    .gallery a{display:block;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--text);transition:.25s}
+    .gallery a:hover{transform:scale(1.03)}
+    .gallery img{width:100%;height:120px;object-fit:cover;display:block}
+    .gallery span{display:block;padding:8px 10px;color:var(--gold);font-size:.9rem}
+    .actions{position:sticky;bottom:0;background:#0008;backdrop-filter:blur(6px);padding:10px 0;text-align:center}
+    .btn{display:inline-block;margin:6px 8px;padding:10px 16px;border-radius:10px;font-weight:700;border:2px solid var(--gold);background:var(--gold);color:#000;text-decoration:none;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--gold)}
+    footer{padding:18px 0;text-align:center;color:#aaa;border-top:1px solid var(--border);background:#0c0c0c}
+
+    /* Tanda tangan area */
+    .sig-wrap{display:flex;gap:20px;flex-wrap:wrap}
+    .sig-box{flex:1 1 280px}
+    .sig-pad{min-height:140px;background:var(--card);border:1px dashed var(--gold);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center}
+    .sig-pad img{max-width:100%;max-height:120px;object-fit:contain}
+
+    /* Multi-halaman saat cetak/PDF */
+    .page{page-break-inside:avoid}
+    .page-break{page-break-before:always;border-top:3px dashed var(--border);margin-top:28px;padding-top:28px}
+
+    /* Mode switch */
+    #modeSwitch{position:fixed;right:14px;top:14px;border:2px solid var(--gold);background:#000; color:var(--gold);
+      width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9}
+
+    /* Responsif */
+    @media(max-width:620px){
+      .grid-2{grid-template-columns:1fr}
+      header.hero h1{font-size:1.9rem}
+      header.hero img.pp{width:130px;height:130px}
+    }
+  </style>
+</head>
+<body>
+
+<button id="modeSwitch" title="Ganti Tema"><i class="fas fa-moon"></i></button>
+
+<!-- ======== KONTEN YANG MASUK KE PDF ======== -->
+<div id="pdf-root" class="wrap">
+
+  <!-- ===== Halaman 1: CV ===== -->
+  <div id="page-1" class="page">
+    <header class="hero">
+      <img class="pp" src="s.jpg" alt="Foto Profil">
+      <h1>SUPRIYONO</h1>
+      <h2>Posisi yang Dilamar: Mekanik Otomotif</h2>
+      <div class="badge">Jakarta Timur • Indonesia • Email: supriyono123@gmail.com • WA: 0812 3456 7890</div>
+    </header>
+
+    <section class="block">
+      <h3>Tentang Saya</h3>
+      <p>Saya, <strong>Supriyono</strong>, lulusan SMK jurusan Otomotif yang disiplin, jujur, dan bertanggung jawab. Terbiasa bekerja rapi dan teliti, fokus pada kualitas hasil.</p>
+      <p>Berpengalaman PKL di bengkel/industri otomotif: perawatan berkala, pemeriksaan mesin, dan sistem kelistrikan dasar. Mampu bekerja sesuai SOP, kolaboratif, dan mengutamakan keselamatan kerja.</p>
+      <p>Tujuan karier: berkembang sebagai teknisi andal, mengikuti teknologi otomotif terbaru, dan berkontribusi langsung pada kepuasan pelanggan.</p>
+    </section>
+
+    <section class="block grid-2">
+      <div class="card">
+        <h3>Pendidikan</h3>
+        <p><strong>SMK Otomotif</strong><br>Jakarta Timur, Indonesia<br>Tahun Lulus: 20XX</p>
+      </div>
+      <div class="card">
+        <h3>Bahasa</h3>
+        <ul>
+          <li>Bahasa Indonesia — Aktif</li>
+          <li>Bahasa Inggris — Dasar (membaca manual teknis/istilah otomotif)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <h3>Pengalaman (PKL)</h3>
+      <ul>
+        <li>Servis berkala & inspeksi kendaraan.</li>
+        <li>Pemeriksaan mesin & kelistrikan dasar.</li>
+        <li>Bekerja sama dengan teknisi senior.</li>
+        <li>Mematuhi SOP & K3 dengan baik.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h3>Keahlian</h3>
+      <div class="grid-2">
+        <div class="card"><b>Perawatan Mesin</b><div class="skillbar"><div style="width:85%"></div></div></div>
+        <div class="card"><b>Sistem Kelistrikan</b><div class="skillbar"><div style="width:70%"></div></div></div>
+        <div class="card"><b>Servis Kendaraan</b><div class="skillbar"><div style="width:80%"></div></div></div>
+        <div class="card"><b>Kerja Tim</b><div class="skillbar"><div style="width:90%"></div></div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h3>Alasan Melamar</h3>
+      <p>Saya melamar posisi <strong>Mekanik Otomotif</strong> karena latar belakang pendidikan sesuai dan motivasi besar untuk terus belajar serta memberi dampak pada kualitas servis perusahaan. Siap beradaptasi dengan teknologi terbaru dan memberi solusi cepat, tepat, dan profesional untuk pelanggan.</p>
+    </section>
+
+    <section class="block">
+      <h3>Kontak & Sosial Media</h3>
+      <p>Email: <a href="mailto:supriyono123@gmail.com" style="color:var(--gold)">supriyono123@gmail.com</a> &nbsp;|&nbsp;
+         WhatsApp: <a href="https://wa.me/6281234567890" style="color:var(--gold)">0812 3456 7890</a></p>
+      <div class="socials">
+        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Telegram"><i class="fab fa-telegram"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </section>
+
+    <!-- Tanda Tangan: input + preview -->
+    <section class="block">
+      <h3>Tanda Tangan</h3>
+      <div class="sig-wrap">
+        <div class="sig-box">
+          <label for="signatureInput"><b>Unggah Gambar Tanda Tangan (PNG/JPG, latar transparan lebih bagus)</b></label>
+          <input id="signatureInput" type="file" accept="image/*" style="display:block;margin:10px 0;">
+          <div class="sig-pad"><img id="signatureImg" alt="Pratinjau tanda tangan akan tampil di sini"></div>
+          <small>Jika sudah terunggah, tanda tangan ini otomatis ikut saat kamu cetak/unduh PDF.</small>
+        </div>
+        <div class="sig-box">
+          <div class="card" style="text-align:right;min-height:170px">
+            <p>Hormat Saya,</p>
+            <!-- Gambar signature yang masuk PDF -->
+            <div style="min-height:120px;display:flex;justify-content:flex-end;align-items:center">
+              <img id="signatureImgPDF" alt="" style="max-width:210px;max-height:110px;object-fit:contain">
+            </div>
+            <p style="margin-top:2px"><strong>SUPRIYONO</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Halaman 2: Dokumen (akan dipisah saat PDF) ===== -->
+  <div id="page-2" class="page page-break">
+    <section class="block">
+      <h3>Galeri Dokumen</h3>
+      <div class="gallery">
+        <a href="kk.jpg" target="_blank"><img src="kk.jpg" alt="KK"><span>Kartu Keluarga</span></a>
+        <a href="ktp.jpg" target="_blank"><img src="ktp.jpg" alt="KTP"><span>KTP</span></a>
+        <a href="paklaring.jpg" target="_blank"><img src="paklaring.jpg" alt="Paklaring"><span>Paklaring</span></a>
+        <a href="npwp.jpg" target="_blank"><img src="npwp.jpg" alt="NPWP"><span>NPWP</span></a>
+        <a href="ijazah.jpg" target="_blank"><img src="ijazah.jpg" alt="Ijazah"><span>Fotokopi Ijazah</span></a>
+        <a href="foto3x4.jpg" target="_blank"><img src="foto3x4.jpg" alt="3x4"><span>Pas Foto 3x4</span></a>
+        <a href="skck.jpg" target="_blank"><img src="skck.jpg" alt="SKCK"><span>SKCK</span></a>
+      </div>
+    </section>
+  </div>
+
+</div>
+<!-- ======== /KONTEN PDF ======== -->
+
+<div class="actions">
+  <button class="btn" onclick="downloadPDF()"><i class="fa fa-file-pdf"></i> Download PDF</button>
+  <button class="btn ghost" onclick="scrollToTop()"><i class="fa fa-arrow-up"></i> Ke Atas</button>
+</div>
+
+<footer>&copy; 2025 SUPRIYONO — Curriculum Vitae</footer>
+
+<script>
+  // Switch tema (gelap/terang)
+  const modeBtn = document.getElementById('modeSwitch');
+  modeBtn.onclick = () => {
+    const isDark = document.documentElement.hasAttribute('data-light');
+    if (isDark) { document.documentElement.removeAttribute('data-light'); document.body.style.background='var(--bg)'; modeBtn.innerHTML='<i class="fas fa-moon"></i>'; }
+    else { document.documentElement.setAttribute('data-light','1'); document.body.style.background='#f8f8f8'; modeBtn.innerHTML='<i class="fas fa-sun"></i>'; }
+  };
+
+  // Upload tanda tangan: preview + sinkron ke area PDF
+  const sigInput = document.getElementById('signatureInput');
+  const sigPreview = document.getElementById('signatureImg');
+  const sigPDF = document.getElementById('signatureImgPDF');
+
+  sigInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      sigPreview.src = ev.target.result;
+      sigPDF.src = ev.target.result;
+      sigPreview.alt = 'Tanda tangan terunggah';
+      sigPDF.alt = 'Tanda tangan terunggah';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Download PDF multi-halaman
+  function downloadPDF(){
+    const el = document.getElementById('pdf-root');
+    const opt = {
+      margin: 0.5,
+      filename: 'CV_Supriyono.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css','legacy'], avoid: '.card' }
+    };
+    html2pdf().from(el).set(opt).save();
+  }
+
+  function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+</script>
+
+</body>
+</html>
